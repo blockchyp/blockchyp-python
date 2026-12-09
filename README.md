@@ -4580,9 +4580,9 @@ shown in the example below.
 {
  "gatewayHost": "https://api.blockchyp.com",
  "testGatewayHost": "https://test.blockchyp.com",
- "apiKey": "PZZNEFK7HFULCB3HTLA7HRQDJU",
- "bearerToken": "QUJCHIKNXOMSPGQ4QLT2UJX5DI",
- "signingKey": "f88a72d8bc0965f193abc7006bbffa240663c10e4d1dc3ba2f81e0ca10d359f5"
+ "apiKey": "YOUR_API_KEY",
+ "bearerToken": "YOUR_BEARER_TOKEN",
+ "signingKey": "YOUR_SIGNING_KEY"
 }
 ```
 
