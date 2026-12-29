@@ -3769,7 +3769,7 @@ The following fields are basic descriptive fields that can be used to describe a
 * **locationName:** Optional location name for multi-location operators.
 * **storeNumber:** Optional store number for multi-location operators.
 * **partnerRef:** Optional reference number partners can add to a merchant record.  Usually the partner's own identifier for the merchant.
-* **timeZone:** Unix style local time zone for the merchant. Example: America/New_York.
+* **timeZone:** The merchant's local time zone, as an IANA time zone name ([list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)). Example: `America/New_York`.
 * **publicKey:** Read only field.  The merchant's blockchain public key.  Generated and assigned when a merchant account is first created.
 * **billingAddress:** Address for billing and written correspondence.
 * **shippingAddress:** Physical shipping address. Usually the actual street address of the business.
@@ -3911,7 +3911,7 @@ The following fields are basic descriptive fields that can be used to describe a
 * **locationName:** Optional location name for multi location operators.
 * **storeNumber:** Optional store number for multi location operators.
 * **partnerRef:** Optional reference number partners can add to a merchant record.  Usually the partner's own identifier for the merchant.
-* **timeZone:** Unix style local time zone for the merchant. Example: America/New_York.
+* **timeZone:** The merchant's local time zone, as an IANA time zone name ([list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)). Example: `America/New_York`.
 * **publicKey:** Read only field.  The merchant's blockchain public key.  Generated and assigned when a merchant account is first created.
 * **billingAddress:** Address for billing and written correspondence.
 * **shippingAddress:** Physical shipping address. Usually the actual street address of the business.
@@ -4536,6 +4536,45 @@ Key areas of information include:
 - Bank account information
 - Transaction volume estimates
 - Operational settings (timezone, batch close time, etc.)
+
+**Field Values**
+
+Use these values exactly as written, including case. A successful response doesn't confirm that every value is valid.
+
+* **countryCode:** Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)). Example: `US`. Applies to every address in the application.
+* **entityType:** `CORPORATION`, `LLC`, `PARTNERSHIP`, `SOLE_PROPRIETORSHIP`, `NON_PROFIT`, or `GOVT`.
+* **merchantType:** `Retail`, `Service`, `Lodging`, `Restaurant`, `Professional`, `Non Profit`, `Government Agency`, or `Other`.
+* **contactRole:** `full-owner`, `partial-owner`, or `non-owner`.
+* **refundPolicy:** `Refund` or `Store Credit`. Use `refundDays` for the number of days.
+* **multipleLocations**, **ebtRequested**, **ecommerce**, **subscriptionsSupported:** The strings `"true"` or `"false"`. Values like `"yes"` and `"no"` are rejected.
+* **subscriptionFrequency:** `Annual`, `Quarterly`, `Monthly`, or `Daily`.
+* **timeZone:** The merchant's local time zone, as an IANA time zone name ([list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)). Example: `America/New_York`.
+* **batchCloseTime:** Time in 24 hour HH:MM format when batches automatically close, in the merchant's `timeZone`. Always send this field. For next day funding, batches must close before 9:30 PM Eastern. Example: `20:00` with `America/Chicago` is 9:00 PM Eastern.
+
+Example values for these fields:
+
+```json
+{
+  "entityType": "LLC",
+  "merchantType": "Restaurant",
+  "physicalAddress": {
+    "address1": "123 Main St",
+    "city": "Minneapolis",
+    "stateOrProvince": "MN",
+    "postalCode": "55401",
+    "countryCode": "US"
+  },
+  "contactRole": "full-owner",
+  "refundPolicy": "Refund",
+  "refundDays": "30",
+  "timeZone": "America/Chicago",
+  "batchCloseTime": "20:00",
+  "multipleLocations": "false",
+  "ebtRequested": "false",
+  "ecommerce": "false",
+  "subscriptionsSupported": "false"
+}
+```
 
 **Note:** Some fields may be conditionally required based on the values of other fields. The validation process will guide you through ensuring all necessary information is provided.
 
